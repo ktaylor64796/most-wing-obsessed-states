@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Most Wing Obsessed States</title>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fff8f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #2b1512;
+        }
+        #map-container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            padding: 24px 26px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(120, 20, 10, 0.08);
+            border: 1px solid #f2e3dd;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .titles h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 38px;
+            letter-spacing: 0.5px;
+            line-height: 1.03;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .titles .sub { font-size: 13.5px; font-weight: 500; color: #9a5b4c; margin-top: 4px; }
+        .logo img { height: 42px; display: block; }
+        #map { width: 100%; height: 620px; }
+        .footer { margin-top: 8px; font-size: 12px; color: #b08a80; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="map-container">
+    <div class="header">
+        <div class="titles">
+            <h1>The Most Wing<br>Obsessed States</h1>
+            <div class="sub">Ranked #1&ndash;50 &mdash; hotter means more obsessed</div>
+        </div>
+        <div class="logo"><img src="data:image/png;base64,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" alt="Action"></div>
+    </div>
+    <div id="map"></div>
+</div>
+
+<div class="footer">Data source: Wing Obsession rankings.</div>
+
+<script>
+    const statesData = [
+        { code:'VT', rank:1, name:'Vermont', lat:44.0459, lon:-72.7107 },
+        { code:'RI', rank:2, name:'Rhode Island', lat:41.6809, lon:-71.5118 },
+        { code:'ME', rank:3, name:'Maine', lat:44.6939, lon:-69.3819 },
+        { code:'NH', rank:4, name:'New Hampshire', lat:43.4525, lon:-71.5639 },
+        { code:'IN', rank:5, name:'Indiana', lat:39.8494, lon:-86.2583 },
+        { code:'NV', rank:6, name:'Nevada', lat:38.3135, lon:-117.0554 },
+        { code:'CT', rank:7, name:'Connecticut', lat:41.5978, lon:-72.7554 },
+        { code:'MA', rank:8, name:'Massachusetts', lat:42.2302, lon:-71.5301 },
+        { code:'DC', rank:9, name:'District of Columbia', lat:38.9103, lon:-77.0146 },
+        { code:'CO', rank:10, name:'Colorado', lat:39.0598, lon:-105.3111 },
+        { code:'WY', rank:11, name:'Wyoming', lat:42.756, lon:-107.3025 },
+        { code:'WA', rank:12, name:'Washington', lat:47.4009, lon:-121.4905 },
+        { code:'DE', rank:13, name:'Delaware', lat:39.3185, lon:-75.5071 },
+        { code:'MO', rank:14, name:'Missouri', lat:38.4561, lon:-92.2884 },
+        { code:'OK', rank:15, name:'Oklahoma', lat:35.5653, lon:-96.9289 },
+        { code:'NJ', rank:16, name:'New Jersey', lat:40.2989, lon:-74.521 },
+        { code:'MD', rank:17, name:'Maryland', lat:39.0639, lon:-76.8021 },
+        { code:'VA', rank:18, name:'Virginia', lat:37.7693, lon:-78.17 },
+        { code:'NY', rank:19, name:'New York', lat:42.1657, lon:-74.9481 },
+        { code:'SC', rank:20, name:'South Carolina', lat:33.8569, lon:-80.945 },
+        { code:'FL', rank:21, name:'Florida', lat:27.7663, lon:-81.6868 },
+        { code:'GA', rank:22, name:'Georgia', lat:33.0406, lon:-83.6431 },
+        { code:'NC', rank:23, name:'North Carolina', lat:35.6301, lon:-79.8064 },
+        { code:'CA', rank:24, name:'California', lat:36.1162, lon:-119.6815 },
+        { code:'OH', rank:25, name:'Ohio', lat:40.3888, lon:-82.7649 },
+        { code:'TN', rank:26, name:'Tennessee', lat:35.7478, lon:-86.6923 },
+        { code:'MN', rank:27, name:'Minnesota', lat:45.6945, lon:-93.9002 },
+        { code:'AZ', rank:28, name:'Arizona', lat:33.7297, lon:-111.4312 },
+        { code:'TX', rank:29, name:'Texas', lat:31.0545, lon:-97.5635 },
+        { code:'UT', rank:30, name:'Utah', lat:40.15, lon:-111.8624 },
+        { code:'AL', rank:31, name:'Alabama', lat:32.8066, lon:-86.7911 },
+        { code:'OR', rank:32, name:'Oregon', lat:44.572, lon:-122.0709 },
+        { code:'MI', rank:33, name:'Michigan', lat:43.3266, lon:-84.5361 },
+        { code:'PA', rank:34, name:'Pennsylvania', lat:40.5908, lon:-77.2098 },
+        { code:'AK', rank:35, name:'Alaska', lat:61.3707, lon:-152.4044 },
+        { code:'IL', rank:36, name:'Illinois', lat:40.3495, lon:-88.9861 },
+        { code:'WI', rank:37, name:'Wisconsin', lat:44.2685, lon:-89.6165 },
+        { code:'IA', rank:38, name:'Iowa', lat:42.0115, lon:-93.2105 },
+        { code:'KS', rank:39, name:'Kansas', lat:38.5266, lon:-96.7265 },
+        { code:'LA', rank:40, name:'Louisiana', lat:31.1695, lon:-91.8678 },
+        { code:'MT', rank:41, name:'Montana', lat:46.9219, lon:-110.4544 },
+        { code:'SD', rank:42, name:'South Dakota', lat:44.2998, lon:-99.4388 },
+        { code:'NE', rank:43, name:'Nebraska', lat:41.1254, lon:-98.2681 },
+        { code:'ND', rank:44, name:'North Dakota', lat:47.5289, lon:-99.784 },
+        { code:'KY', rank:45, name:'Kentucky', lat:37.6681, lon:-84.6701 },
+        { code:'MS', rank:46, name:'Mississippi', lat:32.7416, lon:-89.6787 },
+        { code:'AR', rank:47, name:'Arkansas', lat:34.9697, lon:-92.3731 },
+        { code:'NM', rank:48, name:'New Mexico', lat:34.8405, lon:-106.2485 },
+        { code:'WV', rank:49, name:'West Virginia', lat:38.4912, lon:-80.9545 },
+        { code:'ID', rank:50, name:'Idaho', lat:44.2405, lon:-114.4788 }
+    ];
+
+    const locations = statesData.map(d => d.code);
+    const ranks = statesData.map(d => d.rank);
+    const textLabels = statesData.map(d => `${d.name}<br>Rank: #${d.rank}`);
+
+    // Layer 1: choropleth. z = rank; colorscale maps rank 1 -> hottest red, 50 -> pale.
+    const mapLayer = {
+        type: 'choropleth',
+        locationmode: 'USA-states',
+        locations: locations,
+        z: ranks,
+        text: textLabels,
+        hoverinfo: 'text',
+        colorscale: [
+            [0.0, '#7a0d0d'],
+            [0.25, '#d62828'],
+            [0.5, '#f4713b'],
+            [0.75, '#ffb37a'],
+            [1.0, '#ffe9db']
+        ],
+        colorbar: {
+            orientation: 'h',
+            x: 0.5,
+            xanchor: 'center',
+            y: -0.05,
+            yanchor: 'top',
+            thickness: 15,
+            len: 0.5,
+            tickvals: [1, 50],
+            ticktext: ['Most obsessed', 'Least obsessed'],
+            tickfont: { family: 'Inter, sans-serif', size: 12, color: '#7a4a3e' },
+            title: ''
+        },
+        marker: { line: { color: '#ffffff', width: 1 } }
+    };
+
+    // Layer 2: rank number printed on each state
+    const textLayer = {
+        type: 'scattergeo',
+        locationmode: 'USA-states',
+        lon: statesData.map(d => d.lon),
+        lat: statesData.map(d => d.lat),
+        text: statesData.map(d => `${d.rank}`),
+        mode: 'text',
+        hoverinfo: 'skip',
+        textfont: {
+            family: 'Barlow Condensed, Arial, sans-serif',
+            size: 12,
+            color: statesData.map(d => (d.rank <= 22) ? '#ffffff' : '#7a2f22')
+        }
+    };
+
+    const layout = {
+        geo: {
+            scope: 'usa',
+            projection: { type: 'albers usa' },
+            lakecolor: '#ffffff',
+            showlakes: true,
+            bgcolor: '#ffffff'
+        },
+        margin: { t: 10, b: 10, l: 10, r: 10 },
+        paper_bgcolor: '#ffffff'
+    };
+
+    Plotly.newPlot('map', [mapLayer, textLayer], layout, { responsive: true, displayModeBar: false });
+</script>
+
+</body>
+</html>
